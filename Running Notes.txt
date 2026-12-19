@@ -1,0 +1,201 @@
+PlayWright is an Automation Tool.
+Selenium is also Automation tool.
+
+Node-JS:Environment:JS and TS 
+Editor:VS-Code
+
+4G 5G 
+
+a=10;
+a="Krishna";
+
+let a:number=10;
+a="Krishna" Error
+Type Checking 
+
+Script[Local]->Excute[Local]->Analysis
+Global/Cloud:Server:CI/CD:
+
+Analysis the Requirements
+TS/TC 
+Write Playwright Script
+Run in Local Machine
+Push automation script->Cloud Repo[GitHub] 
+CI/CD Tool connected to Cloud Repo
+GithubActions or Jenkins
+
+Reg->API's 1day 
+LoginPage
+
+Amazon->Payment->SBI 
+
+Manual Waiting:
+Auto Waiting:Soft:30000ms:30s  
+Hard:Manual Soft 
+
+9am:School Bus:10min  
+Day1:8min 
+Day2:9am 
+
+Web App:Browsers->Chrome Firefox Edge Opera Safari 
+Chromium:Chrome+Edge 
+Firefox
+WebKit
+Install Playwright browsers (can be done manually via 'npx playwright install')?
+
+TestNG:Assertions Reports Excution 
+Test FrameWork:
+Excepted and Actuval:Same 
+Assertions:Validations:except 
+
+Page Fixtures:browser:chromium context:Profile page:Tab 
+Hooks:Pre-Req 
+Before Hooks:Open Chrome Browser
+browser->context->page 
+Actuval TestCase:
+After Hooks:Close Chrome Browser
+page->context->browser
+
+Web Elements and Web Locators in Playwright:
+----------------------------------------
+Web App: Web Page:Web Elements:Actions:Manual or Automation
+-----------
+Text:Read 
+TextBox:Enter Text 
+TextArea:Enter Text 
+Buttons:Click
+Links:Click
+RadioButtons:Click/Check
+CheckBox:Click/Check
+DropDown:Select
+ListBox:Select
+
+One Web App contains one or more web pages.
+One Web Page contains one or more web elements.
+
+Web Locators:Using to find the web elements.
+I.Built-In:From Playwright
+1.page.getByRole():Role: Name:
+2.page.getByText()
+3.page.getByLabel()
+4.page.getByPlaceholder()
+5.page.getByAltText()
+6.page.getByTitle()
+7.page.getByTestId()
+
+II.Generic:CSS Selector XPath
+
+DOM Page:Document Object Model Page:HTML Page 
+
+FrontEnd Page:
+.html: Hyper Text Markup Language
+HTML Tags:Open<html> and Close</html>
+Attributes=Values 
+ 
+.css: Cascading Style Sheets
+.js .java .ts .
+
+Browser Actions[Playwright Methods/Functions]:Open Close Enter Scroll Screenshot Video Forward Backward Refresh Wait Title getURL  etc.. 
+===================================
+WebElement Actions[Playwright Methods/Functions]:DOM 
+First find WebElement then perform Actions.
+
+Before hooks and After hooks 
+
+Browser[Page] Actions:Open Close URL Scroll Title URL Screenshot Video etc..
+ page.goto('');
+WebElement Actions
+Reg  1 2 3
+Login 4 5 6
+Cart 
+
+Running 6 tests using 4 workers 
+1 2 3 4
+5	6 
+
+Flaky 
+
+npm init playwright@latest
+npx playwright test
+npx playwright test --headed
+npx playwright test --workers=2
+npx playwright test --project='firefox' --headed
+npx playwright test sample.spec.ts --project='firefox' --headed
+npx playwright test --grep "has title"  example.spec.ts --project='firefox' --headed
+npx playwright show-report
+
+npx playwright codegen 
+
+npx playwright codegen https://www.opencart.com/index.php?route=account/login
+
+CLI:Command Line Interface
+Configuration.ts 
+
+1st: npx playwright test
+Parallel Mode:true  
+Headless Mode:true  
+All Browsers:true 
+
+2nd: npx playwright test --headed
+Parallel Mode:true  
+Headless Mode:false   
+All Browsers:true
+
+3rd
+Parallel Mode:false  
+Headless Mode:false   
+All Browsers:true
+
+4th
+Parallel Mode:false  
+Headless Mode:false   
+All Browsers:false
+Specific Browser:Chromium
+
+5th
+Parallel Mode:false  
+Headless Mode:false   
+All Browsers:false
+Specific Browser:Chromium
+Specfic File 
+
+WebElement:
+--------
+Text:Read Select Copy  
+TextBox:Enter Text: fill() 
+TextArea:Enter Text : fill()
+Buttons:Click
+Links:Click
+RadioButtons:Click/Check
+CheckBox:Click/Check and UnCheck
+DropDown:Select
+ListBox:Select
+
+Web Locators:
+------------
+Built-In:Playwright
+1.page.getByRole():Role: Name:
+2.page.getByText()
+3.page.getByLabel()
+4.page.getByPlaceholder()
+5.page.getByAltText()
+6.page.getByTitle()
+7.page.getByTestId()
+
+Generic:Third Party 
+CSS Selector and XPath
+
+DOM:Document Object Model:HTML Code 
+Tags:OPen<> and Close</>  
+Attribute="Value"
+
+Title Verification
+URL Verification
+
+Assertions:
+Hard:1 2 3 4 5:1P 1F  
+Soft:1 2 3 4 5:1F 4P 
+
+first()
+nth(1)
+last()
