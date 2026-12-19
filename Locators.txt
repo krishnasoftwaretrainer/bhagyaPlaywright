@@ -1,0 +1,161 @@
+1. getByRole()
+
+https://www.saucedemo.com/
+await page.getByRole('textbox', { name: 'Username' })
+        .fill('standard_user');
+
+    await page.getByRole('textbox', { name: 'Password' })
+        .fill('secret_sauce');
+
+    await page.getByRole('button', { name: 'Login' }).click();
+
+================
+2. getByText()
+
+https://the-internet.herokuapp.com/
+
+await page.getByText('Form Authentication').click();
+
+==============
+3. getByLabel()
+
+    await page.goto('https://www.saucedemo.com/');
+
+    await page.getByLabel('Username').fill('standard_user');
+
+================
+
+4. getByPlaceholder()
+
+    await page.goto('https://demo.playwright.dev/todomvc/');
+
+    await page.getByPlaceholder('What needs to be done?')
+
+also use: https://www.saucedemo.com/
+=====================================
+
+5. getByAltText()
+
+https://www.bing.com/
+Image have alt attribute
+
+<img src="/th?id=OPN.TOBP2_59A7BC37A927B9CB976A2870954C1C90&amp;w=186&amp;h=88&amp;c=7&amp;rs=2&amp;qlt=80&amp;pid=PopNow" title="© Moneycontrol" alt="© Moneycontrol" elementtiming="TTVRCore.TrendingOnBing" data-bm="8">
+
+const logo = page.getByAltText('© Moneycontrol');
+
+    await expect(logo).toBeVisible();
+==============================================
+
+6. getByTitle()
+
+https://jqueryui.com/
+Logo have title attribute
+
+<a href="/" title="jQuery UI">jQuery UI</a>
+
+await expect(
+        page.getByTitle('jQuery UI')
+    ).toBeVisible();
+================
+7. getByTestId()
+
+https://www.emirates.com/in/english/book/?utm_source
+
+Inspect Departure airport and search for data-tested attribute
+
+<div data-testid="combobox_Departure airport">
+
+ await page.getByTestId('combobox_Departure airport').click();
+===================
+Multiple matching elements	first(), last(), nth()
+=====================
+CSS Selectors
+
+https://www.saucedemo.com/
+
+1. ID selector:  [Use #]
+HTML: <input id="user-name">
+await page.locator('#user-name').fill('standard_user');
+
+2. Class selector  [Use .]
+HTML: <input class="input_error form_input">
+await page.locator('.form_input').fill('standard_user');
+
+3. Tag selector [Use tagname]
+HTML: <input id="user-name">
+await page.locator('input').first().fill('standard_user');
+
+Use .first() when multiple inputs match the tag selector.
+
+4. Attribute selector  [Use attribute="Value"]
+HTML: <input data-test="username">
+await page.locator('[data-test="username"]').fill('standard_user');
+
+5. Tag + attribute selector [Use tagname[attribute="Value"]
+HTML: <input name="user-name">
+await page.locator('input[name="user-name"]').fill('standard_user');
+
+6. Multiple classes [if classname have two or more parts]
+HTML: <input class="input_error form_input">
+await page.locator('.input_error.form_input');
+
+7. Partial attribute match
+HTML: <input data-test="username">
+
+// Contains
+page.locator('[data-test*="user"]');
+
+// Starts with
+page.locator('[data-test^="user"]');
+
+// Ends with
+page.locator('[data-test$="name"]');
+
+========================
+Types of XPath
+
+1.XPath using attribute
+Syntax: //tag[@attribute='value']
+await page.locator('//input[@data-test="username"]').fill('standard_user');
+
+2. XPath using tag name
+Syntax: //tag
+await page.locator('//input').first().fill('standard_user');
+//input can match multiple inputs; .first() selects the first match.
+
+3. XPath using text
+Syntax: //tag[text()='value']
+await page.locator('//div[text()="Products"]').isVisible();
+
+4. XPath using contains()
+Syntax: //tag[contains(@attribute,'value')]
+await page.locator('//input[contains(@id,"user")]').fill('standard_user');
+
+5. XPath using starts-with()
+Syntax: //tag[starts-with(@attribute,'value')]
+await page.locator('//input[starts-with(@id,"user")]').fill('standard_user');
+
+6. XPath using multiple attributes (and)
+await page.locator('//input[@id="user-name" and @type="text"]').fill('standard_user');
+
+7. XPath using or
+await page.locator('//input[@id="user-name" or @id="password"]');
+
+8.XPath using index
+await page.locator('(//input)[1]').fill('standard_user');
+
+9. XPath using parent
+//input[@id="user-name"]/..
+.. selects the parent element.
+
+10. XPath using child
+//form/child::input
+Selects direct input children of a form.
+
+11. XPath using following-sibling
+//label[@for="user-name"]/following-sibling::input
+
+Selects a following sibling input. It requires matching sibling elements in the page DOM.
+
+12. XPath using ancestor
+//input[@id="user-name"]/ancestor::form
