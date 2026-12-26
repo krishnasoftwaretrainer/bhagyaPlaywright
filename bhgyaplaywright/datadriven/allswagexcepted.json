@@ -1,0 +1,34 @@
+{
+  "testCases": [
+    {
+      "testName": "Valid login - SauceDemo",
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "expected": "success"
+    },
+    {
+      "testName": "Invalid password - SauceDemo",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expected": "Username and password do not match"
+    },
+    {
+      "testName": "Invalid username - SauceDemo",
+      "username": "wrong_user",
+      "password": "secret_sauce",
+      "expected": "Username and password do not match"
+    },
+    {
+      "testName": "Empty username - SauceDemo",
+      "username": "",
+      "password": "secret_sauce",
+      "expected": "Username is required"
+    },
+    {
+      "testName": "Empty password - SauceDemo",
+      "username": "standard_user",
+      "password": "",
+      "expected": "Password is required"
+    }
+  ]
+}
